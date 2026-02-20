@@ -1,6 +1,5 @@
 const piano = document.getElementById('piano');
 
-// Mapping 20+ keys
 const notes = [
     { k: 'a', f: 'A.mp3', t: 'white' }, { k: 'w', f: 'W.mp3', t: 'black' },
     { k: 's', f: 'S.mp3', t: 'white' }, { k: 'e', f: 'E.mp3', t: 'black' },
@@ -15,18 +14,22 @@ const notes = [
 ];
 
 notes.forEach(note => {
+    note.audio = new Audio(`asset/${note.f}`);
+});
+
+notes.forEach(note => {
     const div = document.createElement('div');
     div.className = note.t;
     div.innerHTML = note.k.toUpperCase();
     div.dataset.key = note.k;
-    
+
     div.onmousedown = () => play(note);
     piano.appendChild(div);
 });
 
 function play(note) {
-    const audio = new Audio(`asset/${note.f}`);
-    audio.play();
+    const sound = note.audio.cloneNode(true);
+    sound.play();
 
     const el = document.querySelector(`[data-key="${note.k}"]`);
     el.classList.add('active');
